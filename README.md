@@ -23,6 +23,16 @@ This plugin connects Claude Code to your Finometr account. Ask about balances, t
 - **Support**: `send_support_message` sends the Finometr team a message after you say yes to its full text, up to 5 a day.
 - **Duplicates**: a statement import is a dry run by default, and rows already imported count as duplicates. A manual or planned transaction identical to a live one is not added twice unless you confirm a second one.
 
+## What the tools can send, delete or change
+
+Every tool below writes, so it works only when you tick Write at sign-in.
+
+- **Send**: `send_support_message` sends a message to the Finometr team, only after you say yes to its full text. `send_financing_request` sends the Finometr team a financing request for a unit you own, and `withdraw_financing_request` takes it back. `request_email_code` sends a code to your own e-mail address, and `confirm_email` takes that code. No invitation is sent from the chat: `prepare_invite` only prepares one, and you send it in the Finometr app.
+- **Delete or remove**: `delete_manual_transaction`, `delete_planned_transaction`, `delete_manual_account`, `delete_recurring_template`, `delete_project`, `delete_time_entry` and `delete_shared_copy` remove softly, and a `restore_*` tool brings each back. `archive_category` archives a custom category and `restore_category` brings it back. Three things have no restore: `remove_file` deletes a file for good, and `remove_member` and `remove_from_team` take a person out, who then needs a new invitation. Bank transactions are never deleted.
+- **Change access**: `set_member_role` changes a person's role in a unit. `remove_member` takes a person out of one unit and `remove_from_team` out of all your units. `revoke_invitation` cancels an invitation that was not accepted yet. `leave_unit` takes you out of a unit someone else shared with you.
+- **Pay or move money**: nothing. Finometr does not send, hold or move money; tools such as `move_transaction` only file a record in another unit.
+- **Publish**: nothing is made public. `get_export_link` and `get_invite_link` only give a link to you.
+
 ## What's new in 0.2.8
 
 - Files on transactions: `attach_file` saves a photo or PDF of a receipt or an invoice (up to 5 a transaction, 10 MB each), `get_file` reads it again, up to 5 MB, `remove_file` deletes it for good.
