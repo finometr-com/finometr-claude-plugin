@@ -1,7 +1,7 @@
 {
   "name": "finometr",
   "displayName": "Finometr",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "description": "Ask Claude about your cash flow (bank balances, transactions, the forecast, budgets, shared spending, projects and a daily brief) and let it add manual accounts, transactions and bank statements, set categories, including custom ones on a paid plan, attach receipts, leave payments that are not spending out of your figures, save details and notes you ask for, and log hours after you confirm.",
   "author": {
     "name": "FINOMETR LTD",

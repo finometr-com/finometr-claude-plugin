@@ -16,7 +16,7 @@ This plugin connects Claude Code to your Finometr account. Ask about balances, t
 - **Details and playbooks**: `set_data` keeps structured details you ask for on a transaction or a planned payment, such as the mileage and parts of a car service or the lines of a receipt, up to 8 KB. `search_transactions` finds rows by a key or a text in their details. The note stays your own text. A unit or a project can have a playbook: notes for assistants on how the records there are kept, up to 20,000 characters. An editor or higher writes it, and the unit's people are told that it changed, not what it says.
 - **Units without accounts**: a unit can have no accounts, for spending you share, such as a family budget, a project or a trip. Its rows are moved or shared into it from other units (`move_transaction`, and `move_transactions` for up to 200 rows a call, with a dry run first). Such a unit has income and spending by period, no balance and no forecast. `get_unit_contributions` tells who paid how much over a period of up to 366 days.
 - **People and debts**: the people and companies a unit lends to, borrows from or invests with (`list_parties`, `get_party`, `create_party`, `update_party`), their debts (`add_debt`, `update_debt`, `settle_debt`) and the transactions linked to them (`set_party`). `list_party_suggestions` gives Finometr's suggestions about a unit's transactions; `confirm_party_suggestion` accepts one after your yes, `undo_party_suggestion` puts it back within 24 hours, and `dismiss_party_suggestion` turns one down. A balance is what was recorded.
-- **Alert levels**: Finometr warns when a unit's forecast goes below your alert level (0 unless you change it). `update_settings` sets a general level and a level for single units, shared units too. Each member of a shared unit is warned by their own level and channels.
+- **Alert levels**: Finometr warns when a unit's forecast goes below your alert level (0 unless you change it). You can set a general level and a level for single units, shared units too. Each member of a shared unit is warned by their own level and channels.
 - **Files**: `attach_file` saves a photo or PDF of a receipt or an invoice on a transaction, up to 5 a transaction and 10 MB each; `get_file` reads it again, up to 5 MB; `remove_file` deletes it for good.
 - **Count in spending**: `set_counted` leaves a transaction, or every payment to one payee, future ones included, out of the spending or income figures, with a dry run to check the count and sum; balances and the forecast stay the same. `list_not_counted_payees` lists those payees.
 - **Moves between your own accounts**: `list_transfer_hints`, `confirm_transfer_hint` and `reject_transfer_hint` for pairs of transactions that may be one move between your own accounts: the same amount out of one and into another a few days apart.
@@ -32,22 +32,15 @@ Every tool below writes, so it works only when you tick Write at sign-in.
 - **Delete or remove**: `delete_manual_transaction`, `delete_planned_transaction`, `delete_manual_account`, `delete_recurring_template`, `delete_project`, `delete_time_entry`, `delete_shared_copy`, `delete_party` and `delete_debt` remove softly, and a `restore_*` tool brings each back. `archive_category` archives a custom category and `restore_category` brings it back. Three things have no restore: `remove_file` deletes a file for good, and `remove_member` and `remove_from_team` take a person out, who then needs a new invitation. Bank transactions are never deleted.
 - **Change access**: `set_member_role` changes a person's role in a unit. `remove_member` takes a person out of one unit and `remove_from_team` out of all your units. `revoke_invitation` cancels an invitation that was not accepted yet. `leave_unit` takes you out of a unit someone else shared with you.
 - **Pay or move money**: nothing. Finometr does not send, hold or move money; tools such as `move_transaction` only file a record in another unit.
-- **Publish**: nothing is made public. `get_export_link` and `get_invite_link` only give a link to you.
+- **Publish**: nothing is made public. `get_export_link` and `get_invite_link` answer only to you.
 
-## What's new in 0.2.8
+## What's new in 0.2.10
 
-- Files on transactions: `attach_file` saves a photo or PDF of a receipt or an invoice (up to 5 a transaction, 10 MB each), `get_file` reads it again, up to 5 MB, `remove_file` deletes it for good.
-- Count in spending: `set_counted` leaves a transaction, or every payment to one payee, future ones included, out of the spending or income figures, with a dry run to check the count and sum; balances and the forecast stay the same. `list_not_counted_payees` lists those payees.
-- Moves between your own accounts: `list_transfer_hints`, `confirm_transfer_hint` and `reject_transfer_hint` for pairs of transactions that may be one move between your own accounts: the same amount out of one and into another a few days apart.
-- `get_cross_unit_payments`: where one unit's payments were made from another unit's accounts. These are facts of where money moved, not debts.
-- `send_support_message`: a message to the Finometr team after you say yes to its full text, up to 5 a day.
-- Answers say pending card payments, how current the bank data is and when it updates next, what a bank account can spend, foreign-currency accounts in the unit's currency, and savings, investments and loans as their own sums, never as income or spending.
-- `import_statement` can create the manual account (`newAccount`), and its dry run shows sample rows, totals, the period, near-duplicates and a check of the opening balance against the closing one.
-- Category, project and details can be set on each imported or added row.
+- The same tools as 0.2.9. The plugin files are shorter: the setup steps take the pages of the Finometr app from `get_link`.
 
 ## What's inside
 
-- **MCP server** `finometr` at `https://finometr.com/mcp`, the same server as the Finometr connector in the Claude connectors directory.
+- **MCP server** `finometr`, the same server as the Finometr connector in the Claude connectors directory.
 - **Skills**
   - `finometr-daily-brief`: the morning brief in one call.
   - `finometr-setup`: sets Finometr up with you. First what it needs (an account, transactions in it, a bank connection that works), then optional steps such as a unit of its own for your business, a monthly target or a custom category, each one to accept or skip. Say "Set up Finometr".
@@ -58,31 +51,15 @@ Every tool below writes, so it works only when you tick Write at sign-in.
 
 Install Finometr from `/plugin` in Claude Code. Then run `/mcp`, pick `plugin:finometr:finometr` and sign in on the Finometr page that opens: check that it shows your account, tick Read, Write or both, and click Allow. With Read alone, the write tools are refused.
 
-Without the plugin, you can add the server alone:
-
-```bash
-claude mcp add --transport http finometr https://finometr.com/mcp
-```
-
-Run it before starting Claude Code, or inside a running session prefixed with `!`, then restart the session, type `/mcp`, pick `finometr` and sign in.
-
 ## Your Finometr account
 
-No Finometr account yet? Create one on the sign-in page that opens when you connect, or on [finometr.com](https://finometr.com/?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin). Every new account starts with 30 days of Pro, no credit card required. The connection to an assistant is part of Pro and higher plans.
+No Finometr account yet? Create one on the sign-in page that opens when you connect, or on the Finometr site. Every new account starts with 30 days of Pro, no credit card required. The connection to an assistant is part of Pro and higher plans.
 
-Sign-in uses OAuth 2.1 with PKCE on Finometr's own page; Claude never receives your Finometr password or your bank login. Each client gets its own connection (the Claude app and Claude Code are connected separately), and every connection is listed in Finometr under Settings → Connected assistants, where you can revoke it.
+Sign-in uses OAuth 2.1 with PKCE on Finometr's own page; Claude never receives your Finometr password or your bank login. Each client gets its own connection (the Claude app and Claude Code are connected separately), and every connection is listed in the Finometr app under Connected assistants, where you can revoke it.
 
 ## What the plugin sends and where
 
-The plugin has no code of its own: no scripts, hooks or local servers. It points Claude Code at `https://finometr.com/mcp`. When Claude uses a Finometr tool, the request goes to that server, and what the tool returns goes to Claude under your agreement with Anthropic. What Finometr stores about the connection, and for how long, is in the [Privacy Policy](https://finometr.com/privacy?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin), section "Connecting an AI assistant".
-
-## Links
-
-- Finometr: https://finometr.com/?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin
-- Connecting an AI assistant: https://finometr.com/docs/assistants?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin
-- Privacy Policy: https://finometr.com/privacy?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin
-- Terms of Service: https://finometr.com/terms?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin
-- Support: https://finometr.com/support?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin (or support@finometr.com)
+The plugin has no code of its own and runs nothing on your computer. It points Claude Code at the Finometr MCP server. When Claude uses a Finometr tool, the request goes to that server, and what the tool returns goes to Claude under your agreement with Anthropic. What Finometr stores about the connection, and for how long, is in the Privacy Policy on the Finometr site, section "Connecting an AI assistant".
 
 ## License
 
