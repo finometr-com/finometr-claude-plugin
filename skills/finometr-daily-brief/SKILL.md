@@ -11,7 +11,7 @@ The brief comes from one call to the Finometr tool `get_daily_brief`. Every Fino
 
 Use the Finometr server this plugin adds. In Claude Code it shows in `/mcp` as `plugin:finometr:finometr`, and its tools are named `mcp__plugin_finometr_finometr__<tool>`, for example `mcp__plugin_finometr_finometr__get_daily_brief`. The tool names below are the `<tool>` part.
 
-- If several Finometr servers are connected (for example a Finometr connector from claude.ai as well), use only this plugin's server. They can belong to different Finometr accounts or sites.
+- If several Finometr servers are connected (for example a Finometr connector added in Claude's connector settings as well), use only this plugin's server. They can belong to different Finometr accounts or sites.
 - If this plugin's server needs authentication, ask the user to run `/mcp`, pick `plugin:finometr:finometr` and sign in. Do not fall back to another Finometr server.
 - On Finometr's sign-in page the user ticks Read, Write or both. With Read alone, the write tools are refused: if the user wants a change, ask them to run `/mcp`, pick `plugin:finometr:finometr`, sign in again and tick Write.
 
@@ -23,7 +23,7 @@ Use the Finometr server this plugin adds. In Claude Code it shows in `/mcp` as `
 2. Start from `summary`: it is already worded to be read out, and it ends with a line about stale data when an account is not current. Add detail from the structured result in this order, and skip any part that is empty:
    1. **Balances**: `units[].balance` for each unit.
    2. **What moved**: `units[].largeTransactions` (yesterday's transactions over €500 or five times the 30-day median, each with its `counterparty`) and `units[].biggestChanges` (yesterday's change by account).
-   3. **What is urgent**: `units[].gap` (`date` is the first day the unit goes below its cash-gap threshold, `lowest` the lowest balance it reaches) and `alerts` (unread warnings).
+   3. **What is urgent**: each unit's `gap` (`date` is the first day the unit goes below its cash-gap threshold, `lowest` the lowest balance it reaches) and `alerts` (unread warnings).
    4. **What is due**: `units[].dueToday`, then `units[].dueNext7`.
    5. **The month**: `units[].monthVsTarget`: `mode` says whether the target is a revenue goal or a spending budget, `pct` how far the month has got.
 3. Read amounts as the `display` strings give them, with the currency shown. Name the payee of a large transaction; do not read out payment purposes unless the user asks.

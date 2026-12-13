@@ -11,7 +11,7 @@ The Finometr tool `import_statement` takes rows you have already read from the f
 
 Use the Finometr server this plugin adds. In Claude Code it shows in `/mcp` as `plugin:finometr:finometr`, and its tools are named `mcp__plugin_finometr_finometr__<tool>`, for example `mcp__plugin_finometr_finometr__import_statement`. The tool names below are the `<tool>` part.
 
-- If several Finometr servers are connected (for example a Finometr connector from claude.ai as well), use only this plugin's server. They can belong to different Finometr accounts or sites.
+- If several Finometr servers are connected (for example a Finometr connector added in Claude's connector settings as well), use only this plugin's server. They can belong to different Finometr accounts or sites.
 - If this plugin's server needs authentication, ask the user to run `/mcp`, pick `plugin:finometr:finometr` and sign in. Do not fall back to another Finometr server.
 - On Finometr's sign-in page the user ticks Read, Write or both. With Read alone, the write tools are refused: if the user wants a change, ask them to run `/mcp`, pick `plugin:finometr:finometr`, sign in again and tick Write.
 
@@ -35,7 +35,7 @@ Turn each transaction line of the file into a row:
 
 Leave out opening and closing balance lines, subtotals and headers. Do not convert currencies: if the file is in another currency than the account, tell the user and stop.
 
-Set `statement.from` and `statement.to` to the first and last day the statement covers, and `statement.closingBalance` if the statement shows one.
+In `statement`, set `from` and `to` to the first and last day the statement covers, and `closingBalance` if the statement shows one.
 
 ## 3. Always preview first
 
@@ -56,7 +56,7 @@ Finometr's AI sorts new transactions into categories, the unit's custom categori
 
 ## Long statements
 
-One call takes at most 500 rows. For a longer statement, split it by calendar month: one call per month, with `statement.from` and `statement.to` set to that month's part of the statement. Preview every month first, show the totals, then import month by month after the user's yes. Imports have a daily quota: if a call fails with `RATE_LIMITED`, tell the user which months went in and import the rest the next day.
+One call takes at most 500 rows. For a longer statement, split it by calendar month: one call per month, with `from` and `to` in `statement` set to that month's part of the statement. Preview every month first, show the totals, then import month by month after the user's yes. Imports have a daily quota: if a call fails with `RATE_LIMITED`, tell the user which months went in and import the rest the next day.
 
 ## Keep in mind
 
