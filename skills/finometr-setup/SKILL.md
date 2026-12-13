@@ -11,7 +11,7 @@ Finometr tells you what it still needs. Follow what it says, one step at a time,
 
 Use the Finometr server this plugin adds. In Claude Code it shows in `/mcp` as `plugin:finometr:finometr`, and its tools are named `mcp__plugin_finometr_finometr__<tool>`, for example `mcp__plugin_finometr_finometr__get_capabilities`. The tool names below are the `<tool>` part.
 
-- If several Finometr servers are connected (for example a Finometr connector from claude.ai as well), use only this plugin's server. They can belong to different Finometr accounts or sites.
+- If several Finometr servers are connected (for example a Finometr connector added in Claude's connector settings as well), use only this plugin's server. They can belong to different Finometr accounts or sites.
 - If this plugin's server needs authentication, ask the user to run `/mcp`, pick `plugin:finometr:finometr` and sign in. Do not fall back to another Finometr server.
 - On Finometr's sign-in page the user ticks Read, Write or both. With Read alone, the write tools are refused: if the user wants a change, ask them to run `/mcp`, pick `plugin:finometr:finometr`, sign in again and tick Write.
 - If the user has no Finometr account yet, they create one on the sign-in page that opens when they connect. Every new account starts with 30 days of Pro, no credit card required; the connection to an assistant is part of Pro and higher plans.
@@ -26,11 +26,11 @@ Any Finometr result can carry `context.setupHint`, the first thing Finometr stil
 | `empty_manual_account` | A manual account with no transactions |
 | `bank_sync_broken` | A bank connection that needs renewing in the app |
 
-Answer the user's question first. Then say `setupHint.text` in one sentence at the end, once per conversation, and offer the way in `setupHint.how` (a `tool` you can call, or a page of the app: take it from `get_link`). If the user declines and the hint has `dismiss`, call `dismiss_setup_hint` with `key` set to `setupHint.dismiss.key`: Finometr stops offering it for 30 days. A bank connection to renew has no `dismiss` and keeps coming back until it is renewed.
+Answer the user's question first. Then say the `text` field of `setupHint` in one sentence at the end, once per conversation, and offer the way in the `how` field of `setupHint` (a `tool` you can call, or a page of the app: take it from `get_link`). If the user declines and the hint has `dismiss`, call `dismiss_setup_hint` with `key` set to the `key` inside the `dismiss` field of `setupHint`: Finometr stops offering it for 30 days. A bank connection to renew has no `dismiss` and keeps coming back until it is renewed.
 
 ## When the email is not confirmed
 
-A Finometr result can carry `context.emailNotice` instead of a hint: the account's email address is not confirmed yet. Answer the user's question first, then say `emailNotice.text` in one sentence, once per conversation, and offer to confirm it here:
+A Finometr result can carry `context.emailNotice` instead of a hint: the account's email address is not confirmed yet. Answer the user's question first, then say the `text` field of `emailNotice` in one sentence, once per conversation, and offer to confirm it here:
 
 1. After the user's yes, call `request_email_code`. Finometr sends a six-digit code to the account's own email; it works for 10 minutes.
 2. Ask the user for the code from that email, and call `confirm_email` with it.

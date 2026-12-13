@@ -1,8 +1,7 @@
 {
   "name": "finometr",
   "owner": {
-    "name": "FINOMETR LTD",
-    "email": "support@finometr.com"
+    "name": "FINOMETR LTD"
   },
   "metadata": {
     "description": "Finometr's plugin for Claude Code: your cash flow, forecast and budgets from Finometr."
