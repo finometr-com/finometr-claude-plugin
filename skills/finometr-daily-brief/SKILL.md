@@ -11,9 +11,11 @@ The brief comes from one call to the Finometr tool `get_daily_brief`. Every Fino
 
 Use the Finometr server this plugin adds. In Claude Code it shows in `/mcp` as `plugin:finometr:finometr`, and its tools are named `mcp__plugin_finometr_finometr__<tool>`, for example `mcp__plugin_finometr_finometr__get_daily_brief`. The tool names below are the `<tool>` part.
 
-- If several Finometr servers are connected (for example a Finometr connector added in Claude's connector settings as well), use only this plugin's server. They can belong to different Finometr accounts or sites.
-- If this plugin's server needs authentication, ask the user to run `/mcp`, pick `plugin:finometr:finometr` and sign in. Do not fall back to another Finometr server.
-- On Finometr's sign-in page the user ticks Read, Write or both. With Read alone, the write tools are refused: if the user wants a change, ask them to run `/mcp`, pick `plugin:finometr:finometr`, sign in again and tick Write.
+- If this plugin's server is connected, use only it, even when other Finometr servers are connected too. They can belong to different Finometr accounts or sites.
+- If this plugin's server is listed but needs authentication, ask the user to run `/mcp`, pick `plugin:finometr:finometr` and sign in. Do not fall back to another Finometr server.
+- If this plugin's server is not there at all, Finometr is already connected another way: Claude Code keeps one server per address and leaves this plugin's out when the user added the same one, or has Finometr as a connector in Claude's settings. Then use that server: it has the same tools under its own name, for example `mcp__finometr__<tool>`. When only one Finometr server is left besides staging or test ones, it is the one. Say in your first answer which Finometr account it is (`context.account`). If it needs authentication, ask the user to run `/mcp`, pick it by the name it has there and sign in; do not send them to `plugin:finometr:finometr`, which is not in their list.
+- Never use a Finometr server with another address, such as a staging or test one. If several could be the one, do not guess: ask the user to compare their addresses in `/mcp` with the one in this plugin's `.mcp.json`.
+- On Finometr's sign-in page the user ticks Read, Write or both. With Read alone, the write tools are refused: if the user wants a change, ask them to run `/mcp`, pick the Finometr server in use, sign in again and tick Write.
 
 ## Steps
 

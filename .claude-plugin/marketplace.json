@@ -10,7 +10,7 @@
     {
       "name": "finometr",
       "source": "./",
-      "description": "Ask Claude about your cash flow (bank balances, transactions, the forecast, budgets, shared spending, projects and a daily brief) and let it add manual accounts, transactions and bank statements, set categories, including custom ones on a paid plan, attach receipts, leave payments that are not spending out of your figures, save details and notes you ask for, and log hours after you confirm."
+      "description": "Ask Claude about your cash flow (bank balances, transactions, the forecast, budgets, debts, shared spending, projects and a daily brief) and let it add manual accounts, transactions and bank statements, set categories, including custom ones on a paid plan, attach receipts, record people and debts, leave payments that are not spending out of your figures, save details and notes you ask for, and log hours after you confirm."
     }
   ]
 }
