@@ -7,7 +7,7 @@ This plugin connects Claude Code to your Finometr account. Ask about balances, t
 ## What the Finometr tools cover
 
 - **Units**: a unit keeps the accounts and transactions of one company or one family apart from the rest, with its own forecast; every Finometr user starts with one unit, Personal.
-- **127 tools**: 46 that read and 81 that write, plus three prompts (`daily_briefing`, `get_started`, `weekly_review`). The write tools work only when you tick Write at sign-in.
+- **129 tools**: 46 that read and 83 that write, plus three prompts (`daily_briefing`, `get_started`, `weekly_review`). The write tools work only when you tick Write at sign-in.
 - **Periods**: `search_transactions` and `set_category` take a period of up to 366 days. A longer one is clipped to its last 366 days, and the answer's note says so. Spending by category covers one calendar month, or any period up to a year with `from` and `to`; budget targets cover one calendar month per call; the cash-flow forecast looks 30, 60 or 90 days ahead.
 - **Search totals**: a search with a text, category, account or amount filter gives the net, money out and money in over every matching row of the period in its summary, not only the page; without a filter it sums the page.
 - **Custom categories**: on Pro and higher (the plan of the unit's owner), a unit can have custom categories inside the standard ones, for spending a standard category lumps together. Finometr's AI sorts new transactions into them by name and description. `set_category` moves earlier rows, up to 200 a call; with a dry run it only counts the rows a filter finds and shows a sample. A unit has up to 25 active custom categories on Pro and 50 on Team. Category names and descriptions go to Finometr's AI provider.
@@ -18,7 +18,7 @@ This plugin connects Claude Code to your Finometr account. Ask about balances, t
 - **People and debts**: the people and companies a unit lends to, borrows from or invests with (`list_parties`, `get_party`, `create_party`, `update_party`), their debts (`add_debt`, `update_debt`, `settle_debt`) and the transactions linked to them (`set_party`). `list_party_suggestions` gives Finometr's suggestions about a unit's transactions; `confirm_party_suggestion` accepts one after your yes, `undo_party_suggestion` puts it back within 24 hours, and `dismiss_party_suggestion` turns one down. A balance is what was recorded.
 - **Alert levels**: Finometr warns when a unit's forecast goes below your alert level (0 unless you change it). You can set a general level and a level for single units, shared units too. Each member of a shared unit is warned by their own level and channels.
 - **Stripe payouts**: `list_income_sources` gives the balance at Stripe, the next payouts and the account they arrive on; the payouts are in the forecast as planned income. Stripe is connected on a page of the Finometr app, where the key is entered; no tool takes a key. `update_income_source` renames or pauses a source or changes the Finometr account its payouts are shown on. `disconnect_income_source` disconnects it for good, with a dry run first. Finometr only reads Stripe and changes nothing in it.
-- **Export**: `export_transactions` gives a CSV of every transaction of a unit in a period, up to 5 years and 50,000 rows, with the row count and totals. The download works for 15 minutes.
+- **Export**: `export_transactions` gives a CSV of every transaction of a unit in a period, up to 5 years and 50,000 rows, with the row count and totals. The file's link works for 15 minutes.
 - **Business metrics**: `set_business_metrics` saves the figures a company enters once a month (revenue, MRR, paying customers, active users, team and optional ones), and `get_business_metrics` reads them back with growth worked out and the fields still missing. They are the figures you give, not bank figures, and are not for the Personal unit.
 - **Files**: `attach_file` saves a photo or PDF of a receipt or an invoice on a transaction, up to 5 a transaction and 10 MB each; `get_file` reads it again, up to 5 MB; `remove_file` deletes it for good.
 - **Count in spending**: `set_counted` leaves a transaction, or every payment to one payee, future ones included, out of the spending or income figures, with a dry run to check the count and sum; balances and the forecast stay the same. `list_not_counted_payees` lists those payees.
@@ -37,10 +37,10 @@ Every tool below writes, so it works only when you tick Write at sign-in.
 - **Pay or move money**: nothing. Finometr does not send, hold or move money; tools such as `move_transaction` only file a record in another unit.
 - **Publish**: nothing is made public. `get_export_link` and `get_invite_link` answer only to you.
 
-## What's new in 0.2.12
+## What's new in 0.2.13
 
-- People and debts were in 0.2.9. This version adds Stripe payouts in the forecast, a CSV export of transactions and a company's monthly metrics: 127 tools.
-- If you connected Finometr to Claude Code yourself before installing the plugin, the skills now work with that connection.
+- The skills say in plain words which Finometr connection to use. If you connected Finometr to Claude Code yourself before adding the plugin, they work with that connection.
+- `request_income_source` records which sales platform you would like Finometr to add next, and `move_planned_transactions` moves planned payments to another account of the same unit, with a dry run first.
 
 ## What's inside
 
@@ -53,7 +53,7 @@ Every tool below writes, so it works only when you tick Write at sign-in.
 
 ## Install
 
-Install Finometr from `/plugin` in Claude Code. Then run `/mcp`, pick `plugin:finometr:finometr` and sign in on the Finometr page that opens: check that it shows your account, tick Read, Write or both, and click Allow. With Read alone, the write tools are refused.
+Add Finometr from `/plugin` in Claude Code. Then run `/mcp`, pick `plugin:finometr:finometr` and sign in on the Finometr page that opens: check that it shows your account, tick Read, Write or both, and click Allow. With Read alone, the write tools are refused.
 
 If you had already connected Finometr to Claude Code yourself, Claude Code keeps that connection and does not list the plugin's: you can leave it, and the skills use it, or remove it and sign in to the plugin's.
 
