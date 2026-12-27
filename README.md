@@ -37,10 +37,13 @@ Every tool below writes, so it works only when you tick Write at sign-in.
 - **Pay or move money**: nothing. Finometr does not send, hold or move money; tools such as `move_transaction` only file a record in another unit.
 - **Publish**: nothing is made public. `get_export_link` and `get_invite_link` answer only to you.
 
-## What's new in 0.2.13
+## What's new in 0.2.14
 
-- The skills say in plain words which Finometr connection to use. If you connected Finometr to Claude Code yourself before adding the plugin, they work with that connection.
-- `request_income_source` records which sales platform you would like Finometr to add next, and `move_planned_transactions` moves planned payments to another account of the same unit, with a dry run first.
+- The skills now say that a deleted file or a disconnected payout source cannot be restored.
+- Spending by category now covers any period of up to 366 days.
+- The daily brief tells you how recent the bank data is and when it updates next.
+- Statement import tells you about rows it held back as possible duplicates and checks the opening balance against the closing one.
+- The skills prepare an invitation to a unit with `prepare_invite`; you send it with the Send invitation button in the Finometr app.
 
 ## What's inside
 
